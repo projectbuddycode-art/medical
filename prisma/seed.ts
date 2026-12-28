@@ -67,22 +67,51 @@ This page does not invent a grievance officer name or registration number.`,
 ];
 
 async function main() {
-  await prisma.prescriptionReviewEvent.deleteMany();
-  await prisma.prescriptionItem.deleteMany();
-  await prisma.prescriptionDocument.deleteMany();
-  await prisma.scheduleH1Record.deleteMany();
-  await prisma.scheduleXRecord.deleteMany();
-  await prisma.prescription.deleteMany();
-  await prisma.enquiryItem.deleteMany();
-  await prisma.enquiry.deleteMany();
-  await prisma.enquiryBasket.deleteMany();
-  await prisma.auditLog.deleteMany();
-  await prisma.product.deleteMany();
-  await prisma.category.deleteMany();
-  await prisma.brand.deleteMany();
-  await prisma.user.deleteMany();
-  await prisma.sitePage.deleteMany();
-  await prisma.pharmacySettings.deleteMany();
+  const isProduction =
+    process.env.NODE_ENV === "production" || process.env.VERCEL_ENV === "production";
+
+  if (isProduction) {
+    const recordCounts = await Promise.all([
+      prisma.user.count(),
+      prisma.pharmacySettings.count(),
+      prisma.category.count(),
+      prisma.brand.count(),
+      prisma.product.count(),
+      prisma.enquiry.count(),
+      prisma.enquiryItem.count(),
+      prisma.enquiryBasket.count(),
+      prisma.prescription.count(),
+      prisma.prescriptionDocument.count(),
+      prisma.prescriptionItem.count(),
+      prisma.prescriptionReviewEvent.count(),
+      prisma.scheduleH1Record.count(),
+      prisma.scheduleXRecord.count(),
+      prisma.auditLog.count(),
+      prisma.sitePage.count(),
+    ]);
+
+    if (recordCounts.some((count) => count > 0)) {
+      console.log("Production database is already initialized; skipping seed.");
+      return;
+    }
+  } else {
+    await prisma.prescriptionReviewEvent.deleteMany();
+    await prisma.prescriptionItem.deleteMany();
+    await prisma.prescriptionDocument.deleteMany();
+    await prisma.scheduleH1Record.deleteMany();
+    await prisma.scheduleXRecord.deleteMany();
+    await prisma.prescription.deleteMany();
+    await prisma.enquiryItem.deleteMany();
+    await prisma.enquiry.deleteMany();
+    await prisma.enquiryBasket.deleteMany();
+    await prisma.auditLog.deleteMany();
+    await prisma.product.deleteMany();
+    await prisma.category.deleteMany();
+    await prisma.brand.deleteMany();
+    await prisma.user.deleteMany();
+    await prisma.sitePage.deleteMany();
+    await prisma.pharmacySettings.deleteMany();
+  }
 
   await prisma.pharmacySettings.create({
     data: {
@@ -116,34 +145,36 @@ async function main() {
     },
   });
 
-  const adminHash = await bcrypt.hash("Medicart#Admin2026!", 10);
-  const pharmaHash = await bcrypt.hash("Medicart#Pharma2026!", 10);
-  const staffHash = await bcrypt.hash("Medicart#Staff2026!", 10);
+  if (!isProduction) {
+    const adminHash = await bcrypt.hash("Medicart#Admin2026!", 10);
+    const pharmaHash = await bcrypt.hash("Medicart#Pharma2026!", 10);
+    const staffHash = await bcrypt.hash("Medicart#Staff2026!", 10);
 
-  await prisma.user.createMany({
-    data: [
-      {
-        email: "admin@medicart.demo",
-        name: "Pharmacy Owner",
-        passwordHash: adminHash,
-        role: Role.ADMIN,
-      },
-      {
-        email: "pharmacist@medicart.demo",
-        name: "Demo Pharmacist",
-        passwordHash: pharmaHash,
-        role: Role.PHARMACIST,
-        pharmacistRegNo: "Pending verification",
-        pharmacistRegCouncil: "Pending",
-      },
-      {
-        email: "staff@medicart.demo",
-        name: "Front Desk",
-        passwordHash: staffHash,
-        role: Role.STAFF,
-      },
-    ],
-  });
+    await prisma.user.createMany({
+      data: [
+        {
+          email: "admin@medicart.demo",
+          name: "Pharmacy Owner",
+          passwordHash: adminHash,
+          role: Role.ADMIN,
+        },
+        {
+          email: "pharmacist@medicart.demo",
+          name: "Demo Pharmacist",
+          passwordHash: pharmaHash,
+          role: Role.PHARMACIST,
+          pharmacistRegNo: "Pending verification",
+          pharmacistRegCouncil: "Pending",
+        },
+        {
+          email: "staff@medicart.demo",
+          name: "Front Desk",
+          passwordHash: staffHash,
+          role: Role.STAFF,
+        },
+      ],
+    });
+  }
 
   const categories = await Promise.all(
     [
