@@ -11,6 +11,7 @@ import {
   IconUpload,
 } from "@/components/icons";
 import { ProductCard } from "./product-card";
+import { HeroVideo } from "./hero-video";
 import { getCategories, getFeaturedProducts } from "@/lib/data";
 
 export function Hero() {
@@ -19,22 +20,7 @@ export function Hero() {
       <div className="relative overflow-hidden rounded-2xl bg-emerald text-white lg:rounded-[1.5rem]">
         <div className="relative isolate min-h-[20.5rem] sm:min-h-[22rem] lg:grid lg:min-h-[22.5rem] lg:grid-cols-[1.2fr_0.8fr] xl:min-h-[24rem]">
           <div className="absolute inset-0 lg:relative lg:order-2 lg:min-h-full">
-            <Image
-              src="/images/hero-courier.jpg"
-              alt="Healthcare delivery professional holding a medical package"
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 42vw"
-              className="hidden object-cover object-[center_18%] sm:block"
-            />
-            <Image
-              src="/images/hero-courier-mobile.jpg"
-              alt="Healthcare delivery professional holding a medical package"
-              fill
-              priority
-              sizes="100vw"
-              className="object-cover object-[center_top] sm:hidden"
-            />
+            <HeroVideo />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-emerald via-emerald/75 to-emerald/25 sm:via-emerald/55 lg:bg-gradient-to-r lg:from-emerald lg:via-emerald/55 lg:to-transparent" />
           </div>
           <div className="relative z-10 flex max-w-xl flex-col justify-center px-5 py-7 sm:px-8 sm:py-9 lg:order-1 lg:max-w-none lg:px-10 lg:py-9 xl:px-12">
