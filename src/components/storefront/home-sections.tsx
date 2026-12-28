@@ -25,7 +25,7 @@ export function Hero() {
             <p className="text-[10px] uppercase tracking-[0.22em] text-[#E4C98A]">
               Premium healthcare commerce
             </p>
-            <h1 className="mt-2.5 max-w-[19ch] font-serif text-[2rem] leading-[1.08] text-white sm:text-[2.65rem] lg:text-[3.25rem] xl:text-[3.5rem]">
+            <h1 className="mt-2.5 max-w-[16ch] font-serif text-[1.8rem] leading-[1.08] text-white sm:max-w-[19ch] sm:text-[2.65rem] lg:text-[3.25rem] xl:text-[3.5rem]">
               Healthcare Delivered to
               <span className="block">Your Doorstep</span>
             </h1>

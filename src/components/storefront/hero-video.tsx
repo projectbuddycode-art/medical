@@ -32,7 +32,7 @@ export function HeroVideo() {
       poster="/images/hero-courier-mobile.jpg"
       aria-hidden="true"
       tabIndex={-1}
-      className="absolute inset-0 h-full w-full origin-center object-cover object-center sm:origin-top-right sm:scale-[1.1] lg:scale-[1.4]"
+      className="absolute inset-0 h-full w-full origin-center object-cover object-[70%_center] sm:origin-top-right sm:scale-[1.1] sm:object-center lg:scale-[1.4]"
     >
       <source src="/videos/medicart-hero.mp4" type="video/mp4" />
     </video>
