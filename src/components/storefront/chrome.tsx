@@ -161,11 +161,6 @@ export async function StorefrontFooter() {
                 Healthcare services
               </Link>
             </li>
-            <li>
-              <Link href="/login" className="hover:text-gold">
-                Staff sign in
-              </Link>
-            </li>
           </ul>
         </div>
         <div>

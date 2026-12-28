@@ -249,22 +249,7 @@ export function HeaderTools({
             </span>
           </button>
         </form>
-      ) : (
-          <Link
-            href="/login"
-            className="flex items-center gap-2 rounded-full px-0 py-1.5 text-sm text-ink sm:px-2"
-          >
-          <span className="grid h-9 w-9 place-items-center rounded-full bg-ivory text-emerald">
-            <IconUser size={16} />
-          </span>
-          <span className="hidden text-left leading-tight lg:block">
-            <span className="block text-[10px] uppercase tracking-wider text-mute">
-              Account
-            </span>
-            Sign in
-          </span>
-        </Link>
-      )}
+      ) : null}
       <Link
         href="/enquiry"
         className="relative grid h-9 w-9 place-items-center rounded-full text-emerald sm:h-10 sm:w-10"

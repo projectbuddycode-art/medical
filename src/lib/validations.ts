@@ -6,6 +6,31 @@ export const loginSchema = z.object({
   password: z.string().min(8, "Password must be at least 8 characters."),
 });
 
+export const administratorAccountSchema = z
+  .object({
+    currentPassword: z.string().min(1, "Enter your current password."),
+    name: z.string().trim().min(2, "Enter a name.").max(120),
+    email: z.string().trim().email("Enter a valid email address.").max(254),
+    newPassword: z.string().max(128).optional().default(""),
+    confirmPassword: z.string().max(128).optional().default(""),
+  })
+  .superRefine((data, context) => {
+    if (data.newPassword && data.newPassword.length < 12) {
+      context.addIssue({
+        code: "custom",
+        path: ["newPassword"],
+        message: "A new password must be at least 12 characters.",
+      });
+    }
+    if (data.newPassword !== data.confirmPassword) {
+      context.addIssue({
+        code: "custom",
+        path: ["confirmPassword"],
+        message: "The new passwords do not match.",
+      });
+    }
+  });
+
 export const enquirySchema = z.object({
   customerName: z.string().trim().min(2, "Please enter your name.").max(120),
   phone: z
