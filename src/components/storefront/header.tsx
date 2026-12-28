@@ -78,7 +78,7 @@ export function HeaderClient({
             All Categories <IconChevron size={16} />
           </button>
           {catsOpen ? (
-            <div className="absolute left-0 top-10 z-50 w-64 rounded-2xl border border-ink/10 bg-white p-2 shadow-[0_24px_50px_-28px_rgba(3,61,53,0.45)]">
+            <div className="dropdown-enter absolute left-0 top-10 z-50 w-64 rounded-2xl border border-ink/10 bg-white p-2 shadow-[0_24px_50px_-28px_rgba(3,61,53,0.45)]">
               {categories.map((category) => (
                 <Link
                   key={category.slug}
@@ -118,9 +118,9 @@ export function HeaderClient({
       </div>
 
       {open ? (
-        <div className="fixed inset-0 z-50 bg-forest/40 lg:hidden" onClick={() => setOpen(false)}>
+        <div className="menu-backdrop fixed inset-0 z-50 bg-forest/40 lg:hidden" onClick={() => setOpen(false)}>
           <nav
-            className="absolute inset-y-0 left-0 flex w-[min(22rem,88vw)] flex-col bg-white p-5 shadow-2xl"
+            className="menu-panel absolute inset-y-0 left-0 flex w-[min(22rem,88vw)] flex-col bg-white p-5 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-6 flex items-center justify-between">
@@ -198,7 +198,7 @@ function LocationPicker() {
         </span>
       </button>
       {open ? (
-        <div className="absolute right-0 top-12 z-50 w-56 rounded-2xl border border-ink/10 bg-white p-2 shadow-[0_24px_50px_-28px_rgba(3,61,53,0.45)]">
+        <div className="dropdown-enter dropdown-enter-right absolute right-0 top-12 z-50 w-56 rounded-2xl border border-ink/10 bg-white p-2 shadow-[0_24px_50px_-28px_rgba(3,61,53,0.45)]">
           <p className="px-3 py-2 text-[11px] leading-4 text-mute">
             Demonstration cities. Coverage must be verified by the client.
           </p>

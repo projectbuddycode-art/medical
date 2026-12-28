@@ -22,18 +22,18 @@ export function Hero() {
           <HeroVideo />
           <div className="hero-copy-overlay pointer-events-none absolute inset-0" />
           <div className="relative z-10 flex min-h-[26rem] max-w-3xl flex-col justify-center px-5 py-8 sm:min-h-[29rem] sm:px-9 lg:min-h-[34rem] lg:px-14">
-            <p className="text-[10px] uppercase tracking-[0.22em] text-[#E4C98A]">
+            <p className="hero-copy-rise hero-copy-rise-1 text-[10px] uppercase tracking-[0.22em] text-[#E4C98A]">
               Premium healthcare commerce
             </p>
-            <h1 className="mt-2.5 max-w-[16ch] font-serif text-[1.8rem] leading-[1.08] text-white sm:max-w-[19ch] sm:text-[2.65rem] lg:text-[3.25rem] xl:text-[3.5rem]">
+            <h1 className="hero-copy-rise hero-copy-rise-2 mt-2.5 max-w-[16ch] font-serif text-[1.8rem] leading-[1.08] text-white sm:max-w-[19ch] sm:text-[2.65rem] lg:text-[3.25rem] xl:text-[3.5rem]">
               Healthcare Delivered to
               <span className="block">Your Doorstep</span>
             </h1>
-            <p className="mt-4 max-w-[38ch] text-[13px] leading-6 text-white/85 sm:text-[15px]">
+            <p className="hero-copy-rise hero-copy-rise-3 mt-4 max-w-[38ch] text-[13px] leading-6 text-white/85 sm:text-[15px]">
               Your trusted healthcare destination for medicines, wellness
               essentials and everyday healthcare needs.
             </p>
-            <div className="mt-6 flex flex-col items-start gap-2.5 sm:flex-row sm:items-center sm:gap-3">
+            <div className="hero-copy-rise hero-copy-rise-4 mt-6 flex flex-col items-start gap-2.5 sm:flex-row sm:items-center sm:gap-3">
               <Button href="/products" variant="gold">
                 Explore Products
               </Button>
@@ -108,7 +108,7 @@ export function SearchPanel({
           </label>
           <button
             type="submit"
-            className="h-10 rounded-full bg-teal px-4 text-[13px] font-medium text-white hover:bg-emerald sm:px-6 lg:col-span-1"
+            className="h-10 rounded-full bg-teal px-4 text-[13px] font-medium text-white transition-colors duration-200 hover:bg-emerald active:scale-[0.985] sm:px-6 lg:col-span-1"
           >
             Shop Now
           </button>
