@@ -4,6 +4,7 @@ import {
   StorefrontFooter,
   StorefrontHeader,
 } from "@/components/storefront/chrome";
+import { StorefrontBreadcrumbs } from "@/components/storefront/storefront-breadcrumbs";
 import { Suspense } from "react";
 
 function BarFallback() {
@@ -22,7 +23,12 @@ export default function ShopLayout({ children }: { children: React.ReactNode }) 
       <Suspense fallback={null}>
         <CategoryNav />
       </Suspense>
-      <main className="flex-1">{children}</main>
+      <main className="flex-1">
+        <Suspense fallback={null}>
+          <StorefrontBreadcrumbs />
+        </Suspense>
+        {children}
+      </main>
       <Suspense fallback={null}>
         <StorefrontFooter />
       </Suspense>

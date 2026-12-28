@@ -18,24 +18,22 @@ export function Hero() {
   return (
     <section className="container-wide pt-3 sm:pt-4">
       <div className="relative overflow-hidden rounded-2xl bg-emerald text-white lg:rounded-[1.5rem]">
-        <div className="relative isolate min-h-[20.5rem] sm:min-h-[22rem] lg:grid lg:min-h-[22.5rem] lg:grid-cols-[1.2fr_0.8fr] xl:min-h-[24rem]">
-          <div className="absolute inset-0 lg:relative lg:order-2 lg:min-h-full">
-            <HeroVideo />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-emerald via-emerald/75 to-emerald/25 sm:via-emerald/55 lg:bg-gradient-to-r lg:from-emerald lg:via-emerald/55 lg:to-transparent" />
-          </div>
-          <div className="relative z-10 flex max-w-xl flex-col justify-center px-5 py-7 sm:px-8 sm:py-9 lg:order-1 lg:max-w-none lg:px-10 lg:py-9 xl:px-12">
+        <div className="relative isolate min-h-[26rem] sm:min-h-[29rem] lg:min-h-[34rem]">
+          <HeroVideo />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-emerald/95 via-emerald/72 to-emerald/30 sm:bg-gradient-to-r sm:from-emerald/92 sm:via-emerald/72 sm:to-emerald/15" />
+          <div className="relative z-10 flex min-h-[26rem] max-w-3xl flex-col justify-center px-5 py-8 sm:min-h-[29rem] sm:px-9 lg:min-h-[34rem] lg:px-14">
             <p className="text-[10px] uppercase tracking-[0.22em] text-[#E4C98A]">
               Premium healthcare commerce
             </p>
-            <h1 className="mt-2.5 font-serif text-[1.85rem] leading-[1.12] text-white sm:text-[2.2rem] lg:text-[2.55rem] xl:text-[2.75rem]">
+            <h1 className="mt-2.5 max-w-[19ch] font-serif text-[2rem] leading-[1.08] text-white sm:text-[2.65rem] lg:text-[3.25rem] xl:text-[3.5rem]">
               Healthcare Delivered to
               <span className="block">Your Doorstep</span>
             </h1>
-            <p className="mt-3 max-w-[36ch] text-[13px] leading-6 text-white/75 sm:text-sm">
+            <p className="mt-4 max-w-[38ch] text-[13px] leading-6 text-white/85 sm:text-[15px]">
               Your trusted healthcare destination for medicines, wellness
               essentials and everyday healthcare needs.
             </p>
-            <div className="mt-5 flex flex-wrap items-center gap-2.5">
+            <div className="mt-6 flex flex-col items-start gap-2.5 sm:flex-row sm:items-center sm:gap-3">
               <Button href="/products" variant="gold">
                 Explore Products
               </Button>
@@ -124,6 +122,32 @@ export async function CategoryGrid() {
   const categories = (await getCategories()).filter(
     (category) => category.slug !== "prescription-medicines",
   );
+
+  function categoryLink(category: (typeof categories)[number], duplicate = false) {
+    return (
+      <Link
+        key={`${category.id}${duplicate ? "-copy" : ""}`}
+        href={`/products?category=${category.slug}`}
+        tabIndex={duplicate ? -1 : undefined}
+        aria-hidden={duplicate || undefined}
+        className="group flex w-32 shrink-0 flex-col items-center text-center sm:w-36"
+      >
+        <span className="relative block h-[5.25rem] w-[5.25rem] overflow-hidden rounded-full border border-ink/5 bg-white shadow-[0_10px_24px_-18px_rgba(3,61,53,0.5)] transition duration-500 group-hover:-translate-y-1 group-hover:border-gold/70 group-hover:shadow-[0_16px_30px_-16px_rgba(3,61,53,0.42)] group-hover:ring-2 group-hover:ring-gold/40 sm:h-24 sm:w-24">
+          <Image
+            src={category.image}
+            alt=""
+            fill
+            sizes="96px"
+            className="object-cover transition-transform duration-700 group-hover:scale-110"
+          />
+        </span>
+        <span className="mt-2 max-w-full text-[12px] font-medium leading-4 text-ink sm:text-[13px]">
+          {category.name}
+        </span>
+      </Link>
+    );
+  }
+
   return (
     <section className="container-wide py-10 sm:py-12 lg:py-14">
       <SectionHeading
@@ -135,27 +159,15 @@ export async function CategoryGrid() {
           </Link>
         }
       />
-      <div className="hide-scrollbar flex gap-4 overflow-x-auto pb-2 sm:grid sm:grid-cols-3 sm:overflow-visible md:grid-cols-5 lg:gap-5">
-        {categories.map((category) => (
-          <Link
-            key={category.id}
-            href={`/products?category=${category.slug}`}
-            className="flex w-[5.75rem] shrink-0 flex-col items-center text-center sm:w-auto"
-          >
-            <span className="relative block h-[4.75rem] w-[4.75rem] overflow-hidden rounded-full border border-ink/5 bg-white shadow-[0_10px_24px_-18px_rgba(3,61,53,0.5)] transition-transform duration-300 hover:-translate-y-0.5 sm:h-[5.5rem] sm:w-[5.5rem] lg:h-24 lg:w-24">
-              <Image
-                src={category.image}
-                alt=""
-                fill
-                sizes="96px"
-                className="object-cover"
-              />
-            </span>
-            <span className="mt-2 text-[12px] font-medium leading-4 text-ink sm:text-[13px]">
-              {category.name}
-            </span>
-          </Link>
-        ))}
+      <div className="category-marquee">
+        <div className="category-marquee-track">
+          <div className="category-marquee-group">
+            {categories.map((category) => categoryLink(category))}
+          </div>
+          <div className="category-marquee-group" aria-hidden="true">
+            {categories.map((category) => categoryLink(category, true))}
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -177,8 +189,13 @@ export async function FeaturedProducts() {
           }
         />
         <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-          {products.map((product) => (
-            <ProductCard key={product.id} product={product} />
+          {products.map((product, index) => (
+            <ProductCard
+              key={product.id}
+              product={product}
+              cinematic
+              revealDirection={index % 4 === 3 ? "left" : "right"}
+            />
           ))}
         </div>
       </div>

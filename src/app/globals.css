@@ -135,6 +135,71 @@ textarea:focus-visible {
   }
 }
 
+.category-marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
+}
+
+.category-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: category-marquee 46s linear infinite;
+  will-change: transform;
+}
+
+.category-marquee-group {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+.category-marquee:hover .category-marquee-track,
+.category-marquee:focus-within .category-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes category-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.featured-product-card {
+  overflow: visible;
+  transition: transform 350ms ease, box-shadow 350ms ease;
+}
+
+.featured-product-card:hover,
+.featured-product-card:focus-within {
+  z-index: 30;
+  transform: translateY(-3px);
+  box-shadow: 0 26px 50px -30px rgba(3, 61, 53, 0.6);
+}
+
+.featured-product-reveal {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 350ms ease, transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1), visibility 350ms;
+}
+
+.featured-product-reveal-right {
+  left: calc(100% - 1px);
+  transform: translateX(0.75rem);
+}
+
+.featured-product-reveal-left {
+  right: calc(100% - 1px);
+  transform: translateX(-0.75rem);
+}
+
+.featured-product-card:hover .featured-product-reveal,
+.featured-product-card:focus-within .featured-product-reveal {
+  visibility: visible;
+  opacity: 1;
+  transform: translateX(0);
+}
+
 .hide-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -147,6 +212,21 @@ textarea:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .category-marquee {
+    overflow-x: auto;
+    mask-image: none;
+  }
+  .category-marquee-track {
+    animation: none;
+    will-change: auto;
+  }
+  .category-marquee-group[aria-hidden="true"] {
+    display: none;
+  }
+  .featured-product-card,
+  .featured-product-reveal {
+    transition: none;
   }
   *,
   *::before,
