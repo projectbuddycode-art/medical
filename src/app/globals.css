@@ -127,19 +127,16 @@ textarea:focus-visible {
   background:
     linear-gradient(
       90deg,
-      rgba(3, 61, 53, 1) 0%,
-      rgba(6, 78, 67, 0.995) 38%,
-      rgba(6, 78, 67, 0.86) 56%,
-      rgba(6, 78, 67, 0.52) 75%,
-      rgba(6, 78, 67, 0.22) 100%
+      rgba(3, 61, 53, 0.68) 0%,
+      rgba(6, 78, 67, 0.52) 34%,
+      rgba(6, 78, 67, 0.26) 62%,
+      rgba(6, 78, 67, 0.08) 100%
     ),
     linear-gradient(
       180deg,
-      rgba(3, 61, 53, 0.72) 0%,
-      rgba(3, 61, 53, 0.25) 18%,
+      rgba(3, 61, 53, 0.14) 0%,
       transparent 38%
-    ),
-    linear-gradient(rgba(3, 61, 53, 0.16), rgba(3, 61, 53, 0.16));
+    );
 }
 
 .hero-copy-rise {

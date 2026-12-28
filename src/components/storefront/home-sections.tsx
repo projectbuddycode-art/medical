@@ -25,11 +25,11 @@ export function Hero() {
             <p className="hero-copy-rise hero-copy-rise-1 text-[10px] uppercase tracking-[0.22em] text-[#E4C98A]">
               Premium healthcare commerce
             </p>
-            <h1 className="hero-copy-rise hero-copy-rise-2 mt-2.5 max-w-[16ch] font-serif text-[1.8rem] leading-[1.08] text-white sm:max-w-[19ch] sm:text-[2.65rem] lg:text-[3.25rem] xl:text-[3.5rem]">
+            <h1 className="hero-copy-rise hero-copy-rise-2 mt-2.5 max-w-[16ch] font-serif text-[1.8rem] leading-[1.08] text-white drop-shadow-[0_2px_16px_rgba(2,20,18,0.32)] sm:max-w-[19ch] sm:text-[2.65rem] lg:text-[3.25rem] xl:text-[3.5rem]">
               Healthcare Delivered to
               <span className="block">Your Doorstep</span>
             </h1>
-            <p className="hero-copy-rise hero-copy-rise-3 mt-4 max-w-[38ch] text-[13px] leading-6 text-white/85 sm:text-[15px]">
+            <p className="hero-copy-rise hero-copy-rise-3 mt-4 max-w-[38ch] text-[13px] leading-6 text-white/90 drop-shadow-[0_1px_10px_rgba(2,20,18,0.45)] sm:text-[15px]">
               Your trusted healthcare destination for medicines, wellness
               essentials and everyday healthcare needs.
             </p>
