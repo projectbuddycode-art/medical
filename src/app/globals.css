@@ -105,6 +105,18 @@ textarea:focus-visible {
   box-shadow: var(--shadow);
 }
 
+.hero-copy-overlay {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(3, 61, 53, 1) 0%,
+      rgba(6, 78, 67, 0.995) 42%,
+      rgba(6, 78, 67, 0.91) 65%,
+      rgba(6, 78, 67, 0.35) 100%
+    ),
+    linear-gradient(rgba(3, 61, 53, 0.16), rgba(3, 61, 53, 0.16));
+}
+
 .reveal {
   animation: reveal 0.7s ease;
 }

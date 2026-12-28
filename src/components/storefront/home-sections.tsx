@@ -20,7 +20,7 @@ export function Hero() {
       <div className="relative overflow-hidden rounded-2xl bg-emerald text-white lg:rounded-[1.5rem]">
         <div className="relative isolate min-h-[26rem] sm:min-h-[29rem] lg:min-h-[34rem]">
           <HeroVideo />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-emerald/95 via-emerald/72 to-emerald/30 sm:bg-gradient-to-r sm:from-emerald/92 sm:via-emerald/72 sm:to-emerald/15" />
+          <div className="hero-copy-overlay pointer-events-none absolute inset-0" />
           <div className="relative z-10 flex min-h-[26rem] max-w-3xl flex-col justify-center px-5 py-8 sm:min-h-[29rem] sm:px-9 lg:min-h-[34rem] lg:px-14">
             <p className="text-[10px] uppercase tracking-[0.22em] text-[#E4C98A]">
               Premium healthcare commerce
