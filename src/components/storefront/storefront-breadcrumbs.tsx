@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { ArrowLeft, ChevronRight } from "lucide-react";
 
 const routeLabels: Record<string, string> = {
@@ -47,7 +48,13 @@ function getCurrentLabel(pathname: string) {
 }
 
 export function StorefrontBreadcrumbs() {
-  const pathname = usePathname();
+  const currentPathname = usePathname();
+  const [pathname, setPathname] = useState("");
+
+  useEffect(() => {
+    setPathname(currentPathname);
+  }, [currentPathname]);
+
   if (!pathname || pathname === "/") return null;
 
   const destination = getDestination(pathname);
