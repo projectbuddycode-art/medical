@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import { LoginForm } from "@/components/storefront/forms";
-import { Notice } from "@/components/ui";
 import { getParam } from "@/lib/utils";
 
 export const instant = false;
@@ -33,12 +32,6 @@ export default function LoginPage({
           <Suspense fallback={<div className="skeleton h-40 rounded-xl" />}>
             <Form searchParams={searchParams} />
           </Suspense>
-        </div>
-        <div className="mt-6">
-          <Notice>
-            Demonstration logins are listed in the project README. Change these
-            passwords before any production use.
-          </Notice>
         </div>
       </div>
     </div>

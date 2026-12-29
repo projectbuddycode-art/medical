@@ -25,15 +25,9 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-## Demonstration staff logins
+## Staff access
 
-These development-only accounts are not created by the production seed. Change them before any shared or public use.
-
-| Role | Email | Password |
-| --- | --- | --- |
-| Owner / Admin | admin@medicart.demo | Medicart#Admin2026! |
-| Registered Pharmacist | pharmacist@medicart.demo | Medicart#Pharma2026! |
-| Staff | staff@medicart.demo | Medicart#Staff2026! |
+Browsing the storefront and sending enquiries do not require sign-in. Staff and administration routes remain protected. Production does not ship with shared demo credentials; provision staff access securely, then administrators can update their name, sign-in email, and password in Pharmacy settings.
 
 ## Scripts
 
