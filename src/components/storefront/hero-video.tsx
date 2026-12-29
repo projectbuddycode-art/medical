@@ -7,26 +7,41 @@ export function HeroVideo() {
 
   useEffect(() => {
     const video = videoRef.current;
+    if (!video) return;
+
+    const loopStart = 2;
     const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const syncPlayback = () => {
       if (motionPreference.matches) {
-        video?.pause();
+        video.pause();
         return;
       }
 
-      void video?.play().catch(() => {});
+      void video.play().catch(() => {});
+    };
+    const startFromLoopPoint = () => {
+      video.currentTime = Math.min(loopStart, Math.max(0, video.duration - 0.1));
+      syncPlayback();
     };
 
-    syncPlayback();
+    video.addEventListener("loadedmetadata", startFromLoopPoint);
+    video.addEventListener("ended", startFromLoopPoint);
     motionPreference.addEventListener("change", syncPlayback);
-    return () => motionPreference.removeEventListener("change", syncPlayback);
+    if (video.readyState >= HTMLMediaElement.HAVE_METADATA) {
+      startFromLoopPoint();
+    }
+
+    return () => {
+      video.removeEventListener("loadedmetadata", startFromLoopPoint);
+      video.removeEventListener("ended", startFromLoopPoint);
+      motionPreference.removeEventListener("change", syncPlayback);
+    };
   }, []);
 
   return (
     <video
       ref={videoRef}
       muted
-      loop
       playsInline
       preload="metadata"
       poster="/images/hero-courier-mobile.jpg"
